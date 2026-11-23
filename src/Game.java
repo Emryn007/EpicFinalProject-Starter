@@ -1,5 +1,5 @@
 import java.util.Scanner;
-
+import java.util.ArrayList;
 /**
  * Controls the main game flow and menu system.
  *
@@ -13,7 +13,7 @@ public class Game {
     private Scanner input;
     private Player player;
     private boolean running;
-
+    private ArrayList<Item> inventory = new ArrayList<>();
     /**
      * Constructs the game and prepares required resources.
      */
@@ -48,6 +48,12 @@ public class Game {
                 case 5:
                     exitGame();
                     break;
+                case 6:
+                    createItem();
+                    break;
+                case 7:
+                    viewInventory();
+                    break;
                 default:
                     System.out.println("Invalid choice. Please select a valid menu option.");
             }
@@ -67,6 +73,8 @@ public class Game {
         System.out.println("3. View Player");
         System.out.println("4. Start Placeholder Action");
         System.out.println("5. Exit");
+        System.out.println("6. Create Inventory Item");
+        System.out.println("7. View Inventory");
         System.out.println("================================");
     }
 
@@ -157,5 +165,42 @@ public class Game {
     private void exitGame() {
         System.out.println("Exiting program. Thanks for playing.");
         running = false;
+    }
+    /**
+     * Creates an item and stores it in the inventory collection.
+     */
+    private void createItem() {
+        if (player == null) {
+            System.out.println("Create a player first.");
+            return;
+        }
+
+        String name = Utils.readNonEmptyString(
+                input, "Enter item name: ");
+        String description = Utils.readNonEmptyString(
+                input, "Enter item description: ");
+
+        Item item = new Item(name, description);
+        inventory.add(item);
+
+        System.out.println("Item added: " + item.getName());
+    }
+
+    /**
+     * Displays all items stored in the inventory.
+     */
+    private void viewInventory() {
+        if (inventory.isEmpty()) {
+            System.out.println("Your inventory is empty.");
+            return;
+        }
+
+        Utils.printHeader("INVENTORY");
+
+        for (int i = 0; i < inventory.size(); i++) {
+            System.out.println((i + 1) + ". " + inventory.get(i));
+        }
+
+        System.out.println("Total items: " + inventory.size());
     }
 }
