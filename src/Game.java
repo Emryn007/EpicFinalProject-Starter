@@ -14,6 +14,7 @@ public class Game {
     private Player player;
     private boolean running;
     private ArrayList<Item> inventory = new ArrayList<>();
+    private ArrayList<Character> characters = new ArrayList<>();
     /**
      * Constructs the game and prepares required resources.
      */
@@ -54,6 +55,12 @@ public class Game {
                 case 7:
                     viewInventory();
                     break;
+                case 8:
+                    createCharacter();
+                    break;
+                case 9:
+                    showCharacterAbilities();
+                    break;
                 default:
                     System.out.println("Invalid choice. Please select a valid menu option.");
             }
@@ -75,6 +82,8 @@ public class Game {
         System.out.println("5. Exit");
         System.out.println("6. Create Inventory Item");
         System.out.println("7. View Inventory");
+        System.out.println("8. Create Fantasy Character");
+        System.out.println("9. View Characters and Use Abilities");
         System.out.println("================================");
     }
 
@@ -202,5 +211,51 @@ public class Game {
         }
 
         System.out.println("Total items: " + inventory.size());
+    }
+    /**
+     * Creates a Warrior or Mage using a parent reference.
+     */
+    private void createCharacter() {
+        System.out.println("1. Warrior");
+        System.out.println("2. Mage");
+
+        int type = Utils.readInt(input, "Choose character type: ");
+
+        if (type != 1 && type != 2) {
+            System.out.println("Invalid character type.");
+            return;
+        }
+
+        String name = Utils.readNonEmptyString(
+                input, "Enter character name: ");
+
+        Character character;
+
+        if (type == 1) {
+            character = new Warrior(name, 25);
+        } else {
+            character = new Mage(name, 30);
+        }
+
+        characters.add(character);
+        System.out.println("Created " + character.getSummary());
+    }
+
+    /**
+     * Calls each character's overridden ability.
+     */
+    private void showCharacterAbilities() {
+        if (characters.isEmpty()) {
+            System.out.println("No characters created yet.");
+            return;
+        }
+
+        Utils.printHeader("FANTASY CHARACTERS");
+
+        for (Character character : characters) {
+            System.out.println(character.getSummary());
+            character.useSpecialAbility();
+            System.out.println();
+        }
     }
 }
