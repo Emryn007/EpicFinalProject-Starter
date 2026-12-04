@@ -32,4 +32,7 @@ public class Character {
     public String getSummary() {
         return "Character: " + name + " | Power: " + power;
     }
+    public void useSpecialAbility() {
+        System.out.println(getName() + " performs a basic action.");
+    }
 }
