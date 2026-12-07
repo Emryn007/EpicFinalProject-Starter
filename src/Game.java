@@ -15,12 +15,18 @@ public class Game {
     private boolean running;
     private ArrayList<Item> inventory = new ArrayList<>();
     private ArrayList<Character> characters = new ArrayList<>();
+    /** Stores quests and preserves their completion status during play. */
+    private ArrayList<Mission> missions = new ArrayList<>();
     /**
      * Constructs the game and prepares required resources.
      */
     public Game() {
         input = new Scanner(System.in);
         running = true;
+     // Create quests once so completed missions cannot award rewards again.
+        missions.add(new Mission("Clear the Goblin Camp", 20, 50));
+        missions.add(new Mission("Explore the Haunted Ruins", 35, 80));
+        missions.add(new Mission("Defeat the Crimson Dragon", 60, 150));
     }
 
     /**
@@ -61,6 +67,9 @@ public class Game {
                 case 9:
                     showCharacterAbilities();
                     break;
+                case 10:
+                    runMission();
+                    break;
                 default:
                     System.out.println("Invalid choice. Please select a valid menu option.");
             }
@@ -84,6 +93,7 @@ public class Game {
         System.out.println("7. View Inventory");
         System.out.println("8. Create Fantasy Character");
         System.out.println("9. View Characters and Use Abilities");
+        System.out.println("10. Send Character on a Mission");
         System.out.println("================================");
     }
 
@@ -257,5 +267,72 @@ public class Game {
             character.useSpecialAbility();
             System.out.println();
         }
+    }
+    /**
+     * Lets the user select a character and a mission.
+     * Validates selections before accessing either collection.
+     * Mission handles health costs, XP rewards, and repeat prevention.
+     */
+    private void runMission() {
+        if (characters.isEmpty()) {
+            System.out.println("Create a character using option 8 first.");
+            return;
+        }
+
+        Utils.printHeader("SELECT A CHARACTER");
+
+        // Display numbered characters with their current health and XP.
+        for (int i = 0; i < characters.size(); i++) {
+            System.out.println((i + 1) + ". "
+                    + characters.get(i).getSummary());
+        }
+
+        int characterChoice = Utils.readInt(
+                input, "Enter character number: ");
+
+        // Reject invalid numbers before converting to a list index.
+        if (characterChoice < 1
+                || characterChoice > characters.size()) {
+            System.out.println("Invalid character selection.");
+            return;
+        }
+
+        Utils.printHeader("SELECT A MISSION");
+
+        // Include completed quests so the user can track progress.
+        for (int i = 0; i < missions.size(); i++) {
+            System.out.println((i + 1) + ". "
+                    + missions.get(i).getSummary());
+        }
+
+        int missionChoice = Utils.readInt(
+                input, "Enter mission number: ");
+
+        if (missionChoice < 1 || missionChoice > missions.size()) {
+            System.out.println("Invalid mission selection.");
+            return;
+        }
+
+        Character selectedCharacter =
+                characters.get(characterChoice - 1);
+        Mission selectedMission = missions.get(missionChoice - 1);
+
+        // Attempt the quest and display its outcome and current state.
+        Utils.printHeader("MISSION RESULT");
+        System.out.println(
+                selectedMission.attemptMission(selectedCharacter));
+        System.out.println(selectedMission.getSummary());
+
+        // Count completed quests to show overall game progress.
+        int completedCount = 0;
+
+        for (Mission mission : missions) {
+            if (mission.isCompleted()) {
+                completedCount++;
+            }
+        }
+
+        System.out.println("Quest progress: " + completedCount
+                + "/" + missions.size() + " completed.");
     }
 }
