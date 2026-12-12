@@ -50,7 +50,7 @@ public class Game {
                     viewPlayer();
                     break;
                 case 4:
-                    runPlaceholderAction();
+                    runMission();
                     break;
                 case 5:
                     exitGame();
@@ -87,7 +87,7 @@ public class Game {
         System.out.println("1. Create Player");
         System.out.println("2. Choose Game Theme");
         System.out.println("3. View Player");
-        System.out.println("4. Start Placeholder Action");
+        System.out.println("4. Start a Mission");
         System.out.println("5. Exit");
         System.out.println("6. Create Inventory Item");
         System.out.println("7. View Inventory");
@@ -165,18 +165,7 @@ public class Game {
                 : player.getGameMode().getDisplayName()));
     }
 
-    /**
-     * Placeholder method students can replace with real features later.
-     */
-    private void runPlaceholderAction() {
-        if (player == null) {
-            System.out.println("Create a player first.");
-            return;
-        }
-
-        System.out.println(player.getName() + " is getting ready for future missions...");
-        System.out.println("This is a placeholder for later gameplay features.");
-    }
+   
 
     /**
      * Ends the game loop.
